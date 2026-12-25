@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "colab-handoff"
+version = "0.1.0"
+description = "Run a local command on a Google Colab VM you opened in the browser, collect its outputs, and shut the VM down. Works on Windows."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+colab-handoff = "colab_handoff.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/colab_handoff"]
