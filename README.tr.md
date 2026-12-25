@@ -70,6 +70,17 @@ CLI varsayılan WSL dağıtımında kurulu değilse `COLAB_HANDOFF_WSL` ortam de
 
 Terminal penceresi kapandıysa veya bilgisayarın elektriği kesildiyse aynı klasörde `colab-handoff stop` çalıştır.
 
+## Yapay zekâ ajanıyla kullanım
+
+Terminal komutu çalıştırabilen her ajan, örneğin Claude Code veya Codex, bu aracı kullanabilir. Ekran kartını Colab'da sen açarsın, gerisini ajan yapar: "train.py dosyasını Colab'daki T4'ümde çalıştır, kayıt noktalarını geri getir."
+
+[skills/colab-handoff/SKILL.md](skills/colab-handoff/SKILL.md) ajana bunu güvenle nasıl yapacağını anlatır: makineyi devralmadan önce sormak, gönderilecek dosyalarda gizli bilgi aramak, uzun işi arka planda çalıştırmak ve sonunda makinenin kapandığından emin olmak. Kılavuz İngilizcedir, ajanla Türkçe konuşabilirsin.
+
+- **Claude Code:** `skills/colab-handoff` klasörünü projendeki `.claude/skills/` içine, bütün projelerde kullanmak için `~/.claude/skills/` içine kopyala.
+- **Diğer ajanlar:** Klasörü ajanın kendi beceri klasörüne kopyala veya ajana önce bu dosyayı okumasını söyle.
+
+Bunlar talimattır, teknik bir engel değildir. Ajan senin verdiğin izinlerle çalışır ve dosyaların Google'ın makinesine gider. Ajan oturumu iş sırasında koparsa `colab-handoff check` komutunu kendin çalıştır.
+
 ## Bilmen gerekenler
 
 - **Dosyalar yolunu korur.** Colab'daki `out/a.png` burada da `out/a.png` olur. Biten dosyalar komut sürerken inmeye başlar, her biri SHA-256 ile kontrol edilir. Gönderdiğin ve değişmeyen dosyalar geri inmez. `.git`, `.venv`, `venv`, `node_modules` ve `__pycache__` içindeki veya bağlantılı klasörlerin arkasındaki çıktılar da inmez. Araç, `__pycache__` dışında bu klasörleri sonda adıyla bildirir.

@@ -283,6 +283,21 @@ class Trouble(Base):
             vm.say("Shutting the VM down...")
         self.assertGreaterEqual(machine.presses, 1)
 
+    def test_stop_after_the_tool_was_killed(self):
+        p = subprocess.Popen([sys.executable, "-m", "colab_handoff", "run", "--gpu", "T4", "--", sys.executable, "-c", "import time; print('go'); time.sleep(8)"],
+                             cwd=self.project, env=self.env(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        for line in p.stdout:
+            if line.strip() == b"go":
+                break
+        self.assertEqual(self.tool("stop"), 125)
+        self.assertIn("Another colab-handoff command is running", self.output)
+        p.kill()
+        p.wait()
+        p.stdout.close()
+        self.assertEqual(len(self.colab()["vms"]), 1)
+        self.assertEqual(self.tool("stop"), 0, self.output)
+        self.assertEqual(self.colab()["vms"], {})
+
     def test_two_signals_at_once(self):
         if os.name == "nt":
             self.skipTest("Windows has no SIGTERM delivery")

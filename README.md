@@ -70,6 +70,17 @@ The exit code is that of your command. `125` means the tool itself failed, could
 
 If the terminal window was closed or the computer lost power, run `colab-handoff stop` in the same folder.
 
+## Use it with an AI agent
+
+Any agent that can run terminal commands, such as Claude Code or Codex, can use this tool. You open the GPU in Colab, the agent does the rest: "Run train.py on my Colab T4 and bring the checkpoints back."
+
+[skills/colab-handoff/SKILL.md](skills/colab-handoff/SKILL.md) tells the agent how to do that safely: ask before it takes over a VM, check the upload for secrets, run long jobs in the background, and make sure the VM is off afterwards.
+
+- **Claude Code:** copy the folder `skills/colab-handoff` to `.claude/skills/` in your project, or to `~/.claude/skills/` for all projects.
+- **Other agents:** copy it to the agent's own skills folder, or tell the agent to read the file first.
+
+These are instructions, not a technical barrier. The agent runs with the permissions you give it, and your files go to Google's machine. If an agent session breaks off during a run, run `colab-handoff check` yourself.
+
 ## What to expect
 
 - **Files keep their paths.** `out/a.png` on Colab becomes `out/a.png` here. Finished files arrive while the command is still running, each checked with SHA-256. Files you uploaded and did not change are not sent back. Outputs in `.git`, `.venv`, `venv`, `node_modules`, `__pycache__` or behind a linked folder are not brought back either; except for `__pycache__`, the tool names such folders at the end.
