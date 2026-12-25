@@ -22,26 +22,43 @@ If you want a desktop app, look at [colab-playground](https://github.com/scarlet
 
 You need Python 3.11+ and, on Windows, WSL 2 (`wsl --install -d Ubuntu-24.04` in an administrator PowerShell).
 
-1. Install and log in to the official CLI. On Windows, do this inside Ubuntu:
+1. Install the official CLI. On Windows, open **Ubuntu** from the Start menu and do this there:
 
    ```bash
    sudo apt-get update && sudo apt-get install -y pipx
    pipx install google-colab-cli==0.8.1
    pipx inject google-colab-cli keyrings.alt
-   ~/.local/bin/colab usage
    ```
 
-   The last command prints a Google login link. **Tick the Colab permission** on the consent page. WSL has no system keychain, so `keyrings.alt` stores the login **unencrypted** in your Ubuntu home folder. `colab logout` removes it.
+2. [Log in to Colab](#log-in-to-colab), once.
 
-2. Install this tool from a clone of the repository, on Windows itself:
+3. Install this tool from a clone of the repository, on Windows itself:
 
    ```powershell
    py -3 -m pip install .
    ```
 
-3. Test the connection: `colab-handoff check`
+4. Test the connection: `colab-handoff check`
 
 If your default WSL distribution is not the one with the CLI, set `COLAB_HANDOFF_WSL` to its name.
+
+### Log in to Colab
+
+The login belongs to the official CLI, so on Windows you do it in the Ubuntu window, not in PowerShell. You need it once; later commands reuse it.
+
+1. In Ubuntu, run `~/.local/bin/colab usage`. It prints a long Google link.
+2. Open the link in any browser and choose **the Google account you use Colab with**.
+3. On the consent page, **tick the Colab permission**, then approve.
+4. Google shows an authorization code. Copy it, paste it into the Ubuntu window at `Enter the authorization code:` (right-click or Ctrl+Shift+V) and press Enter. Do not share this code with anyone.
+5. The command now prints your compute unit balance. You are logged in.
+
+WSL has no system keychain, so `keyrings.alt` stores the login **unencrypted** in your Ubuntu home folder. `~/.local/bin/colab logout` removes it.
+
+If something goes wrong:
+
+- **Permission errors (401, 403, Unauthorized):** the Colab permission was probably not ticked. Run `~/.local/bin/colab logout`, then log in again.
+- **The VM you opened is not listed:** the browser notebook and the CLI may be using different Google accounts. `~/.local/bin/colab whoami` shows the CLI's account. To change it, log out and log in with the other one.
+- **It asks you to log in every time:** the login could not be saved. Run `pipx inject google-colab-cli keyrings.alt` in Ubuntu and log in once more.
 
 ## Use
 

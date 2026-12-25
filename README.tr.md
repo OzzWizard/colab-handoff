@@ -22,26 +22,43 @@ Masaüstü uygulaması istiyorsan [colab-playground](https://github.com/scarletk
 
 Python 3.11 veya üstü, Windows'ta ayrıca WSL 2 gerekir. WSL yoksa yönetici PowerShell'de `wsl --install -d Ubuntu-24.04` çalıştır.
 
-1. Resmî CLI'ı kur ve giriş yap. Windows'ta bu adımı Ubuntu içinde yap:
+1. Resmî CLI'ı kur. Windows'ta Başlat menüsünden **Ubuntu**'yu aç ve bu adımı orada yap:
 
    ```bash
    sudo apt-get update && sudo apt-get install -y pipx
    pipx install google-colab-cli==0.8.1
    pipx inject google-colab-cli keyrings.alt
-   ~/.local/bin/colab usage
    ```
 
-   Son komut bir Google giriş bağlantısı yazar. İzin ekranında **Colab iznini işaretle**. WSL'de sistem anahtarlığı olmadığı için `keyrings.alt` giriş bilgisini Ubuntu kullanıcı klasöründe **şifresiz** saklar. Silmek için `colab logout` kullan.
+2. Bir kez [Colab'a giriş yap](#colaba-giriş-yapma).
 
-2. Bu aracı deponun klonundan, doğrudan Windows'a kur:
+3. Bu aracı deponun klonundan, doğrudan Windows'a kur:
 
    ```powershell
    py -3 -m pip install .
    ```
 
-3. Bağlantıyı dene: `colab-handoff check`
+4. Bağlantıyı dene: `colab-handoff check`
 
 CLI varsayılan WSL dağıtımında kurulu değilse `COLAB_HANDOFF_WSL` ortam değişkenine doğru dağıtımın adını yaz.
+
+### Colab'a giriş yapma
+
+Giriş resmî CLI'a aittir. Bu yüzden Windows'ta PowerShell'de değil, Ubuntu penceresinde yapılır. Bir kez yapman yeterli, sonraki komutlar aynı girişi kullanır.
+
+1. Ubuntu'da `~/.local/bin/colab usage` çalıştır. Uzun bir Google bağlantısı yazar.
+2. Bağlantıyı herhangi bir tarayıcıda aç ve **Colab'da kullandığın Google hesabını** seç.
+3. İzin ekranında **Colab iznini işaretle**, sonra onayla.
+4. Google bir yetkilendirme kodu gösterir. Kodu kopyala, Ubuntu penceresindeki `Enter the authorization code:` satırına yapıştır (sağ tık veya Ctrl+Shift+V) ve Enter'a bas. Bu kodu kimseyle paylaşma.
+5. Komut işlem birimi bakiyeni yazar. Giriş tamamdır.
+
+WSL'de sistem anahtarlığı olmadığı için `keyrings.alt` giriş bilgisini Ubuntu kullanıcı klasöründe **şifresiz** saklar. Silmek için `~/.local/bin/colab logout` çalıştır.
+
+Sorun çıkarsa:
+
+- **İzin hatası (401, 403, Unauthorized):** Büyük ihtimalle Colab izni işaretlenmemiştir. `~/.local/bin/colab logout` çalıştır, sonra yeniden giriş yap.
+- **Açtığın makine listede görünmüyor:** Tarayıcıdaki defter ile CLI farklı Google hesaplarında olabilir. `~/.local/bin/colab whoami` CLI'ın hesabını gösterir. Değiştirmek için çıkış yapıp diğer hesapla gir.
+- **Her seferinde giriş istiyor:** Giriş bilgisi kaydedilememiştir. Ubuntu'da `pipx inject google-colab-cli keyrings.alt` çalıştır ve bir kez daha giriş yap.
 
 ## Kullanım
 
